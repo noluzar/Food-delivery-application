@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver Delivery Interface</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee9d2b",
+                        "primary-hover": "#d98b20",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221a10",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d2418",
+                        "text-main": "#1b160d",
+                        "text-muted": "#9a794c",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-gray-100 antialiased overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between border-b border-[#e7ddcf] dark:border-[#3a2f22] px-6 py-4 bg-surface-light dark:bg-surface-dark z-20 shadow-sm shrink-0">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-text-main">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight hidden sm:block">Driver Connect</h1>
+</div>
+<div class="flex items-center gap-6">
+<!-- Status Toggle -->
+<div class="flex items-center gap-3 bg-background-light dark:bg-[#3a2f22] px-3 py-1.5 rounded-full border border-[#e7ddcf] dark:border-[#4a3f32]">
+<div class="size-3 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-sm font-semibold uppercase tracking-wide">Online</span>
+</div>
+<!-- Profile & Actions -->
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-[#3a2f22] transition-colors relative">
+<span class="material-symbols-outlined text-2xl text-text-muted">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-surface-light dark:border-surface-dark"></span>
+</button>
+<div class="size-10 rounded-full bg-center bg-cover border-2 border-primary" data-alt="Portrait of the driver" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUCkXMj9szr6XEpmVNswMWKpIP7eBYbsM-EVjyNusBwcy1WqrpCtbiMDNvB-Amur-MMFN_soVDmsfBwYnkeyax3WMfl3vfm-TcDl3mHrboDDUh2uBSYqNp51BIMpLoyJjt5uZu5LtIh9VMAvsXcxLxfSC4Gw4jWI4WM-iEN3SJQAymeowc9PFx51Ygb5wTSICVQjHkR0mxx1psslCHTFwU-JXFcxuiRX9aQjs1hUAtRUMwOSq3suHC7tM7kUZZ6Z3y0inNN2TTqVNv");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex flex-1 overflow-hidden relative">
+<!-- Left Panel: Control Center -->
+<div class="w-full lg:w-[480px] xl:w-[540px] flex flex-col bg-background-light dark:bg-background-dark border-r border-[#e7ddcf] dark:border-[#3a2f22] overflow-y-auto z-10 shadow-xl lg:shadow-none">
+<!-- Earnings Summary -->
+<div class="p-6 pb-2">
+<div class="flex flex-wrap gap-4">
+<div class="flex-1 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-[#e7ddcf] dark:border-[#3a2f22]">
+<p class="text-text-muted dark:text-gray-400 text-sm font-medium mb-1">Session Earnings</p>
+<p class="text-3xl font-bold text-text-main dark:text-white">$53.70</p>
+</div>
+<div class="flex-1 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-[#e7ddcf] dark:border-[#3a2f22]">
+<p class="text-text-muted dark:text-gray-400 text-sm font-medium mb-1">Trips Completed</p>
+<p class="text-3xl font-bold text-text-main dark:text-white">4</p>
+</div>
+</div>
+</div>
+<!-- Active Order Card -->
+<div class="p-6 pt-4 flex flex-col gap-6">
+<!-- Status Header -->
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold uppercase tracking-wider text-text-muted">Current Task</h2>
+<span class="bg-primary/20 text-orange-700 dark:text-orange-400 px-3 py-1 rounded-full text-xs font-bold">#8823</span>
+</div>
+<!-- Main Action Card -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl shadow-md border border-[#e7ddcf] dark:border-[#3a2f22] overflow-hidden">
+<!-- Progress Bar -->
+<div class="px-6 pt-6 pb-2">
+<div class="flex justify-between items-end mb-2">
+<span class="text-lg font-bold text-text-main dark:text-white">Picking up order</span>
+<span class="text-sm font-medium text-primary">Step 2 of 4</span>
+</div>
+<div class="h-2 w-full bg-[#e7ddcf] dark:bg-[#3a2f22] rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/2 rounded-full"></div>
+</div>
+</div>
+<!-- Restaurant Info -->
+<div class="p-6 flex gap-4 items-start border-b border-[#f3eee7] dark:border-[#3a2f22]">
+<div class="size-16 rounded-xl bg-gray-100 flex items-center justify-center shrink-0 border border-gray-200 dark:border-gray-700 p-2">
+<img alt="Burger King Logo" class="w-full h-full object-contain" data-alt="Restaurant Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiKryxY2pl4QctvTgO7DsmIcq-9xrXiAqBk4ZzgjiNE-hOENCnM10d_4HVj3BysgJPI9hk22AuLsPyq_AKCg9M24m3GLJMMXhBP8q3f9MFHgkni2bH8UgqqdykBjuzaI_LaxhWScaajRcmgP8ul-w5-ryVYMlHzrlNLDo1ULzKT1DuvFL7u9OJvlo6xL3oz6krfJqjAIxtcXjlp2kVbpAewRe5V6iw7ddqGoF7UYhU90Ar1KPS3Ucni0mk8e1ePQDxWSc52K1FNwDo"/>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-text-main dark:text-white">Burger King</h3>
+<p class="text-text-muted dark:text-gray-400 text-sm mt-1">123 Market Street, San Francisco</p>
+<div class="flex gap-3 mt-3">
+<span class="inline-flex items-center gap-1 text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 15 min
+                                </span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">distance</span> 1.2 mi
+                                </span>
+</div>
+</div>
+</div>
+<!-- Order Details -->
+<div class="p-6 bg-[#fcfaf8] dark:bg-[#251e15]">
+<div class="flex items-center justify-between mb-3 cursor-pointer group">
+<h4 class="font-bold text-text-main dark:text-gray-200">Order Items (3)</h4>
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors">expand_more</span>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<div class="bg-surface-light dark:bg-surface-dark size-6 flex items-center justify-center rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-text-main dark:text-white">2x</div>
+<div class="text-sm text-text-main dark:text-gray-300">Whopper Meal <span class="text-text-muted text-xs block">No onions, Large Fries</span></div>
+</li>
+<li class="flex items-start gap-3">
+<div class="bg-surface-light dark:bg-surface-dark size-6 flex items-center justify-center rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-text-main dark:text-white">1x</div>
+<div class="text-sm text-text-main dark:text-gray-300">Diet Coke <span class="text-text-muted text-xs block">Medium</span></div>
+</li>
+</ul>
+</div>
+<!-- Actions -->
+<div class="p-6 pt-4 flex flex-col gap-3">
+<div class="flex gap-3">
+<button class="flex-1 h-12 rounded-lg border border-gray-300 dark:border-gray-600 flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-[#3a2f22] transition-colors text-text-main dark:text-white font-medium">
+<span class="material-symbols-outlined">call</span> Call
+                            </button>
+<button class="flex-1 h-12 rounded-lg bg-text-main dark:bg-white text-white dark:text-text-main flex items-center justify-center gap-2 hover:opacity-90 transition-opacity font-medium">
+<span class="material-symbols-outlined">navigation</span> Navigate
+                            </button>
+</div>
+<!-- Slide to confirm simulation -->
+<button class="w-full h-14 bg-primary hover:bg-primary-hover active:scale-[0.99] transition-all rounded-xl shadow-lg shadow-primary/30 flex items-center justify-between px-2 mt-2 group relative overflow-hidden">
+<!-- Animated highlight -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+<div class="size-10 bg-text-main rounded-lg flex items-center justify-center text-white z-10 shadow-md">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="text-text-main font-bold text-lg tracking-wide mr-auto ml-4 z-10">Confirm Pickup</span>
+<span class="material-symbols-outlined text-text-main/50 z-10 mr-2">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Next Up / Incoming Teaser -->
+<div class="relative mt-2">
+<div class="absolute -top-3 left-0 right-0 flex justify-center z-10">
+<span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full border border-green-200 shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">notifications_active</span> New Request
+                         </span>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-dashed border-primary/50 p-4 opacity-90 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-gray-400">restaurant</span>
+</div>
+<div>
+<p class="font-bold text-text-main dark:text-white text-sm">Subway</p>
+<p class="text-xs text-text-muted">$8.50 • 2.5 mi</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-primary">Accept</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Interactive Map -->
+<div class="hidden lg:block flex-1 relative bg-gray-200 h-full w-full">
+<!-- Map Background Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="Map of city streets showing route" data-location="San Francisco Map View" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8xDicTJ9ux_YTy4Gbb4uscifCyTTWwK0YRLvdK95uLerHGw0CN3miTSaxWr70OeaBH9nLtqw4zZTTNuYcc7ov6o3xOVKoGfNTK1bly4dy3xDPPHeJy27FfvQhkGYeKtciVxjHP0yQisAGAK0KPf7XnFLCQ9eELA3OoQUFeaEnX-DOaR0zOHm84hu6I_bj9DP_dBBnfmqh96OlUx58vjneLBnaV1VLxATVS4EpVfFP3TYZ-jR4uL8-0mfWCJuPKwgSC_yI6pPO0hfl"); filter: grayscale(20%) opacity(0.9);'>
+</div>
+<!-- Map Controls Overlay -->
+<div class="absolute top-6 right-6 flex flex-col gap-3">
+<button class="size-12 bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg flex items-center justify-center text-text-main hover:bg-gray-50 dark:hover:bg-[#3a2f22] transition-colors">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+<button class="size-12 bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg flex items-center justify-center text-text-main hover:bg-gray-50 dark:hover:bg-[#3a2f22] transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="size-12 bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg flex items-center justify-center text-text-main hover:bg-gray-50 dark:hover:bg-[#3a2f22] transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<!-- Route Info Overlay (Floating Pill) -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-text-main text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-6 max-w-md w-max animate-bounce-in">
+<div class="flex flex-col">
+<span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Arrival Time</span>
+<span class="font-bold text-xl">6:45 PM</span>
+</div>
+<div class="h-8 w-px bg-gray-700"></div>
+<div class="flex flex-col">
+<span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Distance</span>
+<span class="font-bold text-lg">1.2 mi</span>
+</div>
+<div class="h-8 w-px bg-gray-700"></div>
+<div class="flex flex-col">
+<span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Traffic</span>
+<span class="font-bold text-lg text-green-400">Light</span>
+</div>
+</div>
+<!-- Map Pin Simulation (Driver) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative">
+<div class="absolute -inset-4 bg-primary/30 rounded-full animate-ping"></div>
+<div class="size-8 bg-primary border-4 border-white rounded-full shadow-xl relative z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]">directions_car</span>
+</div>
+</div>
+</div>
+<!-- Map Pin Simulation (Restaurant) -->
+<div class="absolute top-[35%] left-[42%]">
+<div class="flex flex-col items-center">
+<div class="bg-white px-3 py-1 rounded shadow-md text-xs font-bold mb-1 whitespace-nowrap">Burger King</div>
+<div class="size-4 bg-black rounded-full border-2 border-white shadow-md"></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

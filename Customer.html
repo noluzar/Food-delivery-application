@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FoodieExpress - Order Food Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee9d2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221a10",
+                        "text-main": "#1b160d",
+                        "text-muted": "#9a794c",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal sections */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-gray-100 transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header / TopNavBar -->
+<header class="sticky top-0 z-50 w-full border-b border-[#f3eee7] dark:border-gray-800 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm px-4 lg:px-10 py-3">
+<div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+<div class="flex items-center gap-2 lg:gap-8">
+<!-- Logo -->
+<a class="flex items-center gap-2 text-text-main dark:text-white hover:opacity-80 transition-opacity" href="#">
+<div class="size-8 text-primary">
+<svg class="size-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="hidden sm:block text-xl font-bold leading-tight tracking-tight">FoodieExpress</h2>
+</a>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-lg items-center">
+<label class="flex w-full items-center rounded-lg bg-[#f3eee7] dark:bg-gray-800 h-10 px-3 ring-1 ring-transparent focus-within:ring-primary/50 transition-all">
+<span class="material-symbols-outlined text-text-muted dark:text-gray-400">search</span>
+<input class="w-full flex-1 border-none bg-transparent px-3 text-sm text-text-main dark:text-white placeholder:text-text-muted focus:ring-0" placeholder="Search for food or restaurants..."/>
+<div class="h-4 w-[1px] bg-gray-300 dark:bg-gray-600 mx-2"></div>
+<button class="flex items-center gap-1 text-xs font-medium text-text-main dark:text-white whitespace-nowrap hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="truncate max-w-[100px]">New York, NY</span>
+</button>
+</label>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4 lg:gap-8">
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Offers</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Help</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 rounded-full bg-primary hover:bg-primary/90 px-4 py-2 text-sm font-bold text-text-main transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="hidden sm:inline">Cart (3)</span>
+</button>
+<button class="size-10 overflow-hidden rounded-full border border-gray-200 dark:border-gray-700 bg-gray-100">
+<div class="bg-center bg-no-repeat bg-cover size-full" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAr3ZYUBLvINs4IvQ3C0rGOcN0QRy7KGivU1D1oQAFE4nRj-7Oj02g_FQu7SVv2xzKFVN51EO_TxGQYle33mfl-3ShCGQddgDREoIXalxpeG3Z6LNXTFUD151cu69l0o-1pHTxQWuBFTxzWtCt41MqkEIjWUsioPwoeCuoX9Q-gKjH0ndUFpd3EC_x_3CVoi5XNm72iWjwWCBDQAP46VrDKXe36AzqNjlDtjSKtr_553sCmXikIW04thThqSyns_1IcQ1uNIkV1GGc_");'></div>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Search (Visible on small screens) -->
+<div class="mt-3 md:hidden">
+<label class="flex w-full items-center rounded-lg bg-[#f3eee7] dark:bg-gray-800 h-10 px-3">
+<span class="material-symbols-outlined text-text-muted">search</span>
+<input class="w-full flex-1 border-none bg-transparent px-3 text-sm text-text-main dark:text-white placeholder:text-text-muted focus:ring-0" placeholder="Search..."/>
+</label>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-10 py-6 space-y-10">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-2xl bg-gray-900 shadow-lg">
+<div class="absolute inset-0 z-0">
+<div class="h-full w-full bg-cover bg-center" data-alt="Table spread with delicious food, pizza, burgers and salads" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzhOKqW80LMI9EvWqE593OurDCrkeoihcJvwDPxt5vW4K3dueip9iGNT1daWiQjbFJTn3SbrLFYmvNOgWeWt40SRIfFGFfNoPLzIVNK5wt7N56n_-LZVU9KVnPtABh1mie5bQ8S5n8JTjmCWcEObOAZSImMMdraUyNZDNJshHn6ZexwMrwqdL72D2DdkNSJRskemzIFrItlDG3wEb_tA0SbZ_sqaIXkhlquqvVwa9iGsUqX8QgjsNL6hJKO6ouyacVWZ0CLUNnCsHv");'></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+</div>
+<div class="relative z-10 flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-20 lg:min-h-[400px]">
+<span class="mb-3 inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-text-main">
+                        Free Delivery
+                    </span>
+<h1 class="mb-4 max-w-2xl text-4xl font-black leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
+                        Hungry? <br/> We've got you covered.
+                    </h1>
+<p class="mb-8 max-w-lg text-base font-medium text-gray-200 md:text-lg">
+                        Order from the best local restaurants with easy delivery. Use code <span class="text-primary font-bold">TASTY50</span> for 50% off.
+                    </p>
+<div class="flex w-full max-w-md flex-col gap-3 sm:flex-row">
+<button class="flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-bold text-text-main transition-transform hover:scale-105 hover:bg-primary/90">
+                            Find Food
+                        </button>
+<button class="flex items-center justify-center gap-2 rounded-lg bg-white/20 backdrop-blur-md px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-white/30">
+                            View Offers
+                        </button>
+</div>
+</div>
+</section>
+<!-- Categories Chips -->
+<section>
+<div class="mb-4 flex items-center justify-between">
+<h2 class="text-xl font-bold tracking-tight text-text-main dark:text-white">Categories</h2>
+<a class="text-sm font-medium text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="hide-scrollbar flex gap-3 overflow-x-auto pb-2">
+<!-- Chip Item -->
+<button class="group flex h-10 min-w-max shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 transition-all hover:border-primary hover:bg-primary/5 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-primary">
+<span class="text-2xl">🍔</span>
+<span class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary">Burgers</span>
+</button>
+<button class="group flex h-10 min-w-max shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 transition-all hover:border-primary hover:bg-primary/5 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-primary">
+<span class="text-2xl">🍕</span>
+<span class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary">Pizza</span>
+</button>
+<button class="group flex h-10 min-w-max shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 transition-all hover:border-primary hover:bg-primary/5 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-primary">
+<span class="text-2xl">🍣</span>
+<span class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary">Sushi</span>
+</button>
+<button class="group flex h-10 min-w-max shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 transition-all hover:border-primary hover:bg-primary/5 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-primary">
+<span class="text-2xl">🥗</span>
+<span class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary">Healthy</span>
+</button>
+<button class="group flex h-10 min-w-max shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 transition-all hover:border-primary hover:bg-primary/5 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-primary">
+<span class="text-2xl">🌮</span>
+<span class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary">Mexican</span>
+</button>
+<button class="group flex h-10 min-w-max shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 transition-all hover:border-primary hover:bg-primary/5 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-primary">
+<span class="text-2xl">🍩</span>
+<span class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary">Dessert</span>
+</button>
+<button class="group flex h-10 min-w-max shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 transition-all hover:border-primary hover:bg-primary/5 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-primary">
+<span class="text-2xl">☕</span>
+<span class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary">Coffee</span>
+</button>
+</div>
+</section>
+<!-- Daily Deals -->
+<section>
+<div class="mb-4 flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight text-text-main dark:text-white">Daily Deals</h2>
+<div class="flex gap-2">
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
+<!-- Deal Card 1 -->
+<div class="group relative overflow-hidden rounded-xl bg-white shadow-sm dark:bg-gray-800 transition-all hover:shadow-md">
+<div class="flex flex-col sm:flex-row h-full">
+<div class="h-48 w-full sm:w-2/5 shrink-0 bg-cover bg-center" data-alt="Close up of a juicy double cheeseburger with melting cheese" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtX5OVoL2TW_7o42wsb9SwXGwFuo2wrmsbMb0boeeLT1JnyCD_Vtv0vuMhs2XjMMYKcjAZIP5r6eMUpRvNbS17HWwMZCHIAjFufPGI94Ny6vhl6TuHPX6c6UNWhMEUVmImrHoDevgGdpMALl6eqMezc8BaXY5_JEWVr_y0rwnne5qkuYGTIaJvw5b2PIBtegi62NuDI-riFfVtCMS-coMLV0yLe_oFPxPLtsuEDnKlT4MjhrrsYPkxPjp51xahBKFZbejuHGBcgFXr");'>
+<div class="absolute left-3 top-3 rounded bg-primary px-2 py-1 text-xs font-bold text-text-main">
+                                    50% OFF
+                                </div>
+</div>
+<div class="flex flex-1 flex-col justify-center p-5">
+<h3 class="mb-1 text-lg font-bold text-text-main dark:text-white">Grand Slam Burger</h3>
+<p class="mb-4 text-sm text-text-muted dark:text-gray-400">Use code: <span class="font-bold text-primary">YUM50</span> at checkout</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs text-gray-500 dark:text-gray-400">Expires in 2h</span>
+</div>
+<button class="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-text-main transition-transform active:scale-95">
+                                        Order Now
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Deal Card 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-white shadow-sm dark:bg-gray-800 transition-all hover:shadow-md">
+<div class="flex flex-col sm:flex-row h-full">
+<div class="h-48 w-full sm:w-2/5 shrink-0 bg-cover bg-center" data-alt="Fresh vegetable salad bowl with avocado" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAKGemdcDq1e_j9PSdm7khvpIhzDv0RzsZg9D9dU334w0GkDsKEurTs1I8q8HnHM_QuiMqyOz7focGNoCXsf62MVoM0dmzW6PynA6tcylOZJjNJscY1VwEPebSd0S8YZnxftwM-ZlE5qGrua5c_XpOzTZl3Ig0VvN2yg6mLuLpdmlCZh1wd6fj8cL4vVOwzsNVFiuVNxzsSbJneaqeFr98upRyjaYFdNvKSNp7-hXRTjCB2xzqom9DrXI8X-Zy6qsgpJpSk5NowCBwe");'>
+<div class="absolute left-3 top-3 rounded bg-green-500 px-2 py-1 text-xs font-bold text-white">
+                                    Free Drink
+                                </div>
+</div>
+<div class="flex flex-1 flex-col justify-center p-5">
+<h3 class="mb-1 text-lg font-bold text-text-main dark:text-white">Green Bowl &amp; Co.</h3>
+<p class="mb-4 text-sm text-text-muted dark:text-gray-400">Get a free smoothie with any bowl</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs text-gray-500 dark:text-gray-400">Min order $15</span>
+</div>
+<button class="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-text-main transition-transform active:scale-95">
+                                        Order Now
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Restaurants Grid -->
+<section>
+<div class="mb-6 flex items-end justify-between border-b border-gray-200 pb-2 dark:border-gray-700">
+<h2 class="text-2xl font-bold tracking-tight text-text-main dark:text-white">Popular Near You</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-1 cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="text-sm font-medium">Filter</span>
+</div>
+<div class="flex items-center gap-1 cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+<span class="text-sm font-medium">Sort</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+<!-- Restaurant Card 1 -->
+<a class="group flex flex-col gap-3 rounded-xl bg-white p-3 shadow-sm dark:bg-gray-800 dark:shadow-none hover:shadow-md transition-all" href="#">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+<div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Pepperoni pizza straight from the oven" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAApGXNZ0iigcymncRuKfpb31rw_0-rGgafnZHOsgWVM276VtHYDxy79u2spMqaHK6e7i7ad8I4GebxGEpRILkCKFW15WIHR-ZtSKSrsf8r1LQ-LpA7Gh5oOG6qOA7q8y7ZknMqFcdj4oF2L82WDkOgZgrUXrWI29C02WYIVBHEhqEck3_Lh_Er49syWbQrt_-K946iy8fv_Nga89JhMXzasHqaKvbdoPrgumbptpW49omfYye302ZsRsbPqJWfDX9n7nRt--DjycPx");'></div>
+<button class="absolute right-2 top-2 rounded-full bg-white p-1.5 text-gray-400 shadow-sm hover:text-red-500 dark:bg-gray-900">
+<span class="material-symbols-outlined block text-[20px] leading-none">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 rounded bg-white px-2 py-1 text-xs font-bold text-text-main shadow-sm dark:bg-gray-900 dark:text-white">
+                                20-30 min
+                            </div>
+</div>
+<div class="flex flex-col gap-1 px-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">Pizza Paradise</h3>
+<div class="flex items-center gap-0.5 rounded-full bg-green-100 px-1.5 py-0.5 text-xs font-bold text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="text-[10px]">4.8</span>
+<span class="material-symbols-outlined text-[10px] fill-current">star</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400">Italian • Pizza • Comfort Food</p>
+<div class="mt-1 flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>Free delivery</span>
+</div>
+</div>
+</a>
+<!-- Restaurant Card 2 -->
+<a class="group flex flex-col gap-3 rounded-xl bg-white p-3 shadow-sm dark:bg-gray-800 dark:shadow-none hover:shadow-md transition-all" href="#">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+<div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Assorted sushi platter on a wooden board" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD2HUeMnJOkPeutJtH0oLRxT6TSUMFk09a-Xv5iZwUqY783-b8xjj6D4WEfKmCwC0JQ35eZbc3kh-dwSAypK_WAoL09SPrNUblRMGPjUc12EAYDUdNIDwBEIyUWbMhVHsM0GJE5ChabUjhfKqDjuQuaV-7yw05uw1YVvFLPEmkx00ZSbpIss-1GRgAr_gvNDkq6XI1rSbDsYb5t_pqFqjy0am2LxXgxx2RtFOCQW-Z37WechmHzaCJElROO8QjA9qUgwF7Vc5f5maCN");'></div>
+<button class="absolute right-2 top-2 rounded-full bg-white p-1.5 text-gray-400 shadow-sm hover:text-red-500 dark:bg-gray-900">
+<span class="material-symbols-outlined block text-[20px] leading-none">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 rounded bg-white px-2 py-1 text-xs font-bold text-text-main shadow-sm dark:bg-gray-900 dark:text-white">
+                                45-55 min
+                            </div>
+</div>
+<div class="flex flex-col gap-1 px-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">Sakura Sushi</h3>
+<div class="flex items-center gap-0.5 rounded-full bg-green-100 px-1.5 py-0.5 text-xs font-bold text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="text-[10px]">4.9</span>
+<span class="material-symbols-outlined text-[10px] fill-current">star</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400">Japanese • Sushi • Asian</p>
+<div class="mt-1 flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>$1.99 delivery</span>
+</div>
+</div>
+</a>
+<!-- Restaurant Card 3 -->
+<a class="group flex flex-col gap-3 rounded-xl bg-white p-3 shadow-sm dark:bg-gray-800 dark:shadow-none hover:shadow-md transition-all" href="#">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+<div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Gourmet beef burger with fries on a plate" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLHlr7IcwPhGtm86nqdFamIRob_qQcmnDXRjJZ9102IsGZwoZ2MQHPisP5nQ2ZX6wO0ObXD4SNQOl1_0WO3fv8Sd7s9Ldps_AUEr3WE0xDJeEPbcvNRGGvH7izWyx9SkqZ7XfMajQDEba7apY9QDzEU00EP6kqLMfKKZ0dj4clQIOWGGkfzCTzGwuC0HphqV7wRBtJgIS5tqz_rGhmslxw6lQxklY5RfBiidJNBRv-7smqKQu7udXjUlwG0nK0AiIm1W934GboNF2o");'></div>
+<button class="absolute right-2 top-2 rounded-full bg-white p-1.5 text-gray-400 shadow-sm hover:text-red-500 dark:bg-gray-900">
+<span class="material-symbols-outlined block text-[20px] leading-none">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 rounded bg-white px-2 py-1 text-xs font-bold text-text-main shadow-sm dark:bg-gray-900 dark:text-white">
+                                15-25 min
+                            </div>
+</div>
+<div class="flex flex-col gap-1 px-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">Burger King</h3>
+<div class="flex items-center gap-0.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-xs font-bold text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+<span class="text-[10px]">4.2</span>
+<span class="material-symbols-outlined text-[10px] fill-current">star</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400">American • Fast Food • Burgers</p>
+<div class="mt-1 flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>$0.49 delivery</span>
+</div>
+</div>
+</a>
+<!-- Restaurant Card 4 -->
+<a class="group flex flex-col gap-3 rounded-xl bg-white p-3 shadow-sm dark:bg-gray-800 dark:shadow-none hover:shadow-md transition-all" href="#">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+<div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Tacos on a platter with salsa and lime" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPOm_X6z3jJOZ7904RN7ryMLbl3e5Ftuyceddh7Hc8tPBIe7mNhDkDC445R8vMYirIe0eerZHP5uYYUN8YFCW6jkdGEUg71Kk8ScJSBq0L_hDuqIKuuueZHjJnKwOujxS0Pgi6zgS_PLXcEnyDYcnJ0iNKCKsWo88_RkJn4tPjAAX3C12lT8-tkUd6d5OLA2nRIM5v2SGl-IqbWzLBvCIeFGTz0vJOy_-NlfQi0cF7zDamrjoG-SaWW8gwgeMJZgeUJ08j3xn2prGf");'></div>
+<button class="absolute right-2 top-2 rounded-full bg-white p-1.5 text-gray-400 shadow-sm hover:text-red-500 dark:bg-gray-900">
+<span class="material-symbols-outlined block text-[20px] leading-none">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 rounded bg-white px-2 py-1 text-xs font-bold text-text-main shadow-sm dark:bg-gray-900 dark:text-white">
+                                30-40 min
+                            </div>
+</div>
+<div class="flex flex-col gap-1 px-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">El Taco Loco</h3>
+<div class="flex items-center gap-0.5 rounded-full bg-green-100 px-1.5 py-0.5 text-xs font-bold text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="text-[10px]">4.6</span>
+<span class="material-symbols-outlined text-[10px] fill-current">star</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400">Mexican • Tacos • Spicy</p>
+<div class="mt-1 flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>Free delivery</span>
+</div>
+</div>
+</a>
+<!-- Restaurant Card 5 -->
+<a class="group flex flex-col gap-3 rounded-xl bg-white p-3 shadow-sm dark:bg-gray-800 dark:shadow-none hover:shadow-md transition-all" href="#">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+<div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Stack of pancakes with syrup and berries" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0utNFFjMbzT7XIg-NjL6E1HVKhFy0SPQRIeraJfeUbEclM6U9ovjk9NvLIkCKuPfqWuRZGUV_MqCJeUYE8vXsPFo__NNLohoSErGCsdeVTU1j9QZrwesHjQpjkmyD_34R3lUUvyTySGfmff45AoAv96JMDVP3ej36lrjI2G8bFjOFcI4M0JAF5v7OM71b2VeE1suwqVHaLGyM_4tp2gftL5XLowZ5r6nDjd2AUN99-owWedRQNExIBvnQXu1suXm5DtLvtQ-J18zk");'></div>
+<button class="absolute right-2 top-2 rounded-full bg-white p-1.5 text-gray-400 shadow-sm hover:text-red-500 dark:bg-gray-900">
+<span class="material-symbols-outlined block text-[20px] leading-none">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 rounded bg-white px-2 py-1 text-xs font-bold text-text-main shadow-sm dark:bg-gray-900 dark:text-white">
+                                10-20 min
+                            </div>
+</div>
+<div class="flex flex-col gap-1 px-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">Morning Glory</h3>
+<div class="flex items-center gap-0.5 rounded-full bg-green-100 px-1.5 py-0.5 text-xs font-bold text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="text-[10px]">4.5</span>
+<span class="material-symbols-outlined text-[10px] fill-current">star</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400">Breakfast • Coffee • Bakery</p>
+<div class="mt-1 flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>$2.50 delivery</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+</main>
+<!-- Simple Footer -->
+<footer class="mt-auto border-t border-gray-200 bg-white py-8 dark:border-gray-800 dark:bg-gray-900">
+<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-10 md:flex-row">
+<p class="text-sm text-gray-500 dark:text-gray-400">© 2023 FoodieExpress. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-sm text-gray-500 hover:text-primary dark:text-gray-400" href="#">Privacy Policy</a>
+<a class="text-sm text-gray-500 hover:text-primary dark:text-gray-400" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
